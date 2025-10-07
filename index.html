@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="es" data-theme="auto">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <title>Consentimientos | FLOW GASTA TATTOO/PIERCING STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root{
+      --bg:#f7f7f8; --card:#fff; --ink:#0f172a; --muted:#64748b; --line:#e5e7eb;
+      --brand:#111827; --accent:#e11d48; --radius:14px;
+    }
+    @media(prefers-color-scheme:dark){
+      :root{ --bg:#0b0f16; --card:#0e141d; --ink:#e5e7eb; --muted:#9aa5b1; --line:#1f2a37; --brand:#e5e7eb; }
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+    .container{max-width:960px;margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:16px}
+    .wordmark{
+      font-weight:800; line-height:1.1; letter-spacing:.5px;
+      background:linear-gradient(90deg,#e11d48 0%,#f59e0b 30%,#22c55e 60%,#3b82f6 85%);
+      -webkit-background-clip:text;background-clip:text;color:transparent; filter:saturate(1.1);
+    }
+    .sub{color:var(--muted);font-size:.95rem}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 6px 24px rgba(0,0,0,.06);margin-bottom:14px}
+    .grid{display:grid;gap:12px}
+    @media(min-width:720px){ .g-2{grid-template-columns:1fr 1fr} .g-3{grid-template-columns:1fr 1fr 1fr} }
+    label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+    input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);background:transparent;border-radius:12px;font-size:16px;color:var(--ink)}
+    textarea{min-height:90px;resize:vertical}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .k{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+    .k input{width:20px;height:20px;margin-top:2px}
+    .muted{color:var(--muted);font-size:.92rem}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe}
+    @media(prefers-color-scheme:dark){ .pill{background:#172554;color:#c7d2fe;border-color:#1e3a8a}}
+    .sig{border:1.5px dashed var(--line);border-radius:12px;overflow:hidden}
+    .bar{display:flex;gap:10px;align-items:center;padding:8px;border-bottom:1px solid var(--line);background:color-mix(in srgb, var(--card) 80%, #0000 20%)}
+    button{appearance:none;border:0;border-radius:12px;background:var(--brand);color:#fff;padding:12px 16px;font-size:16px;cursor:pointer}
+    button.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .badge{padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:.8rem}
+    .divider{height:1px;background:var(--line);margin:8px 0}
+    .footer{color:var(--muted);font-size:.85rem;margin-top:8px}
+    /* Modal */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:9999}
+    .modal .box{max-width:860px;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.25);overflow:hidden}
+    .modal header{padding:12px 16px;border-bottom:1px solid var(--line);margin:0}
+    .modal .content{max-height:65vh;overflow:auto;padding:14px 16px;line-height:1.55}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="wordmark">FLOW GASTA TATTOO/PIERCING STUDIO</div>
+        <div class="sub">Consentimientos digitales — firmar en tablet o teléfono</div>
+      </div>
+      <button class="secondary" id="toggleTheme" title="Tema">Tema</button>
+    </header>
+
+    <form id="form" class="card" autocomplete="on">
+      <div class="row">
+        <span class="pill">Consentimiento para Tatuaje • Must be 18+</span>
+        <span class="badge">Versión v1.3</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="grid g-3">
+        <div>
+          <label>Fecha / Date</label>
+          <input type="date" name="date" required>
+        </div>
+        <div>
+          <label>Precio / Price</label>
+          <input type="text" name="price" inputmode="decimal" placeholder="USD 0.00">
+        </div>
+        <div>
+          <label>Artista / Artist</label>
+          <input type="text" name="artist" required>
+        </div>
+      </div>
+
+      <div class="grid g-2">
+        <div>
+          <label>Nombre / Name</label>
+          <input type="text" name="name" required autocomplete="name">
+        </div>
+        <div>
+          <label>Instagram</label>
+          <input type="text" name="instagram" placeholder="@usuario">
+        </div>
+      </div>
+
+      <div class="grid g-3">
+        <div>
+          <label>Dirección / Address</label>
+          <input type="text" name="address" autocomplete="street-address">
+        </div>
+        <div>
+          <label>Ciudad / City</label>
+          <input type="text" name="city" autocomplete="address-level2">
+        </div>
+        <div>
+          <label>Estado / State</label>
+          <input type="text" name="state" autocomplete="address-level1">
+        </div>
+      </div>
+
+      <div class="grid g-3">
+        <div>
+          <label>ZIP</label>
+          <input type="text" name="zip" inputmode="numeric" autocomplete="postal-code">
+        </div>
+        <div>
+          <label>Teléfono / Phone</label>
+          <input type="tel" name="phone" inputmode="tel" autocomplete="tel">
+        </div>
+        <div>
+          <label>Fecha de nacimiento / DOB</label>
+          <input type="date" name="dob" required>
+        </div>
+      </div>
+
+      <div class="grid g-2">
+        <div>
+          <label>Área del cuerpo / Body area</label>
+          <input type="text" name="bodyArea" required>
+        </div>
+        <div>
+          <label>Descripción del diseño / Design</label>
+          <input type="text" name="design">
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Términos: modal + casilla obligatoria -->
+      <div class="grid">
+        <div class="k">
+          <input type="checkbox" id="ack-terms" required>
+          <label for="ack-terms">
+            Acepto los <a href="#" id="openTerms">Términos y Condiciones</a> del consentimiento.
+          </label>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="grid">
+        <div>
+          <label>Alergias relevantes</label>
+          <textarea name="allergies" placeholder="Tintas, metal, látex, anestésicos, antisépticos..."></textarea>
+        </div>
+        <div>
+          <label>Medicaciones/condiciones</label>
+          <textarea name="medical" placeholder="Anticoagulantes, trastornos de coagulación, afecciones cutáneas, etc."></textarea>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="grid">
+        <label>Firma del cliente</label>
+        <div class="sig">
+          <div class="bar">
+            <button type="button" class="secondary" id="clearSig">Limpiar</button>
+            <span class="muted">Firme con el dedo o stylus • Firma legalmente vinculante</span>
+          </div>
+          <canvas id="pad" width="1000" height="260" style="width:100%;height:260px;display:block;background:#fff;"></canvas>
+        </div>
+        <div class="grid g-2">
+          <div>
+            <label>Nombre legible / Printed name</label>
+            <input type="text" name="printedName" required>
+          </div>
+          <div>
+            <label>Fecha y hora de firma</label>
+            <input type="datetime-local" name="signedAt" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="actions">
+        <button type="submit" id="save">Guardar (PDF + JSON)</button>
+        <button type="button" class="secondary" id="pdfOnly">Descargar PDF</button>
+        <button type="button" class="secondary" id="resetForm">Nuevo formulario</button>
+      </div>
+    </form>
+
+    <div class="footer">
+      • Archivos: consent_YYYY-MM-DD_Artista_Cliente.pdf + .json • Multi-sede • Drive opcional
+    </div>
+  </div>
+
+  <!-- Modal de Términos -->
+  <div id="termsModal" class="modal" aria-hidden="true">
+    <div class="box">
+      <header>
+        <strong>Términos y Condiciones del Consentimiento</strong>
+        <button id="closeTerms" class="secondary">Cerrar</button>
+      </header>
+      <div class="content">
+        <ul style="margin:0;padding-left:18px">
+          <li>If I have diabetes, epilepsy, hepatitis, hemophilia or any other communicable disease, heart condition or take medicine which thins the blood I have advised my artist.</li>
+          <li>I am not pregnant or nursing.</li>
+          <li>I am not under the influence of alcohol or drugs that will affect my thinking and decisions.</li>
+          <li>I do not have medical or skin conditions such as but not limited to: acne, scarring (Keloid) eczema, psoriasis or moles to be tattooed that may interfere with the healing.</li>
+          <li>Any allergic reaction to the pigments or processes used in my tattoo, and I agree to accept the risk that such a reaction is possible.</li>
+          <li>I acknowledge that infection is always possible as a result of not taking proper care of your tattoo. I have received aftercare instructions and I agree to follow them while my tattoo is healing. I agree that any touch-up work needed, due to my own negligence, will be done at my own expense.</li>
+          <li>I realize that variations in color selected by me and as ultimately applied to my body. I understand that everyone pigment of skin is different, everyone colors will appear different due to pigment.</li>
+          <li>I acknowledge that a tattoo is a permanent change to my appearance and that no representations have been made to me.</li>
+          <li>To my knowledge, I do not have a disability which might affect my well being as a direct or indirect result of my decision to have a tattoo.</li>
+          <li>I acknowledge I am over the age of eighteen and that I have truthfully represented to my artist.</li>
+          <li>No refund.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dependencias -->
+  <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+  <script>
+    // Tema
+    const setTheme = (mode)=>{
+      if(mode==='light'||mode==='dark'){ document.documentElement.setAttribute('data-theme',mode); localStorage.setItem('theme',mode); }
+      else{ document.documentElement.setAttribute('data-theme','auto'); localStorage.removeItem('theme'); }
+    };
+    const saved = localStorage.getItem('theme'); if(saved) setTheme(saved);
+    document.getElementById('toggleTheme').onclick=()=>{
+      const cur = document.documentElement.getAttribute('data-theme');
+      setTheme(cur==='dark'?'light':cur==='light'?'auto':'dark');
+    };
+
+    // Firma
+    const canvas = document.getElementById('pad');
+    const resizeCanvas = ()=>{
+      const ratio = Math.max(window.devicePixelRatio || 1, 1);
+      const w = canvas.offsetWidth;
+      canvas.width = w * ratio; canvas.height = 260 * ratio;
+      const ctx = canvas.getContext('2d'); ctx.scale(ratio, ratio); ctx.fillStyle='#fff'; ctx.fillRect(0,0,canvas.width,canvas.height);
+    };
+    window.addEventListener('resize', resizeCanvas); resizeCanvas();
+    const sig = new SignaturePad(canvas, {backgroundColor:'#fff', penColor:'#000', throttle:2});
+    document.getElementById('clearSig').onclick=()=>sig.clear();
+
+    // Modal términos
+    const termsModal = document.getElementById('termsModal');
+    document.getElementById('openTerms').addEventListener('click',(e)=>{ e.preventDefault(); termsModal.style.display='flex'; termsModal.setAttribute('aria-hidden','false'); });
+    document.getElementById('closeTerms').addEventListener('click',()=>{ termsModal.style.display='none'; termsModal.setAttribute('aria-hidden','true'); });
+    termsModal.addEventListener('click',(e)=>{ if(e.target===termsModal){ termsModal.style.display='none'; termsModal.setAttribute('aria-hidden','true'); } });
+
+    // Datos
+    function collect(form){
+      const d = {};
+      new FormData(form).forEach((v,k)=>d[k]=v);
+      d.brand = 'FLOW GASTA TATTOO/PIERCING STUDIO';
+      d.acceptedTerms = document.getElementById('ack-terms').checked ? 'Yes' : 'No';
+      d.signature = sig.isEmpty()?null:sig.toDataURL('image/png');
+      d.timestamp = new Date().toISOString();
+      d.version = 'v1.3';
+      d.terms = [
+        "If I have diabetes, epilepsy, hepatitis, hemophilia or any other communicable disease, heart condition or take medicine which thins the blood I have advised my artist.",
+        "I am not pregnant or nursing.",
+        "I am not under the influence of alcohol or drugs that will affect my thinking and decisions.",
+        "I do not have medical or skin conditions such as but not limited to: acne, scarring (Keloid) eczema, psoriasis or moles to be tattooed that may interfere with the healing.",
+        "Any allergic reaction to the pigments or processes used in my tattoo, and I agree to accept the risk that such a reaction is possible.",
+        "I acknowledge that infection is always possible as a result of not taking proper care of your tattoo. I have received aftercare instructions and I agree to follow them while my tattoo is healing. I agree that any touch-up work needed, due to my own negligence, will be done at my own expense.",
+        "I realize that variations in color selected by me and as ultimately applied to my body. I understand that everyone pigment of skin is different, everyone colors will appear different due to pigment.",
+        "I acknowledge that a tattoo is a permanent change to my appearance and that no representations have been made to me.",
+        "To my knowledge, I do not have a disability which might affect my well being as a direct or indirect result of my decision to have a tattoo.",
+        "I acknowledge I am over the age of eighteen and that I have truthfully represented to my artist.",
+        "No refund."
+      ];
+      return d;
+    }
+    function safe(s){ return (s||'').toString().trim().replace(/[^a-z0-9_\-]+/gi,'_'); }
+    function baseName(d){
+      const date = d.date || new Date().toISOString().slice(0,10);
+      return `${date}_${safe(d.artist)}_${safe(d.name)}`.replace(/_+/g,'_');
+    }
+    function saveBlob(name, blob, mime){
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click(); URL.revokeObjectURL(a.href);
+    }
+
+    // PDF
+    async function makePDF(d){
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit:'pt', format:'a4' });
+      const M = 40; let y = M;
+
+      doc.setFont('helvetica','bold'); doc.setFontSize(18);
+      doc.text(d.brand, M, y); y+=22;
+      doc.setFont('helvetica','normal'); doc.setFontSize(12);
+      doc.text('Consentimiento para Tatuaje / Consent for Tattoo (Must be 18+)', M, y); y+=18;
+
+      doc.setFontSize(10);
+      const rows = [
+        ['Fecha', d.date], ['Precio', d.price], ['Artista', d.artist],
+        ['Nombre', d.name], ['Instagram', d.instagram],
+        ['Dirección', d.address], ['Ciudad', d.city], ['Estado', d.state],
+        ['ZIP', d.zip], ['Teléfono', d.phone], ['DOB', d.dob],
+        ['Área del cuerpo', d.bodyArea], ['Diseño', d.design]
+      ];
+      rows.forEach(r=>{ doc.text(`${r[0]}: ${r[1]||''}`, M, y); y+=14; });
+
+      y+=6; doc.setFont('helvetica','bold'); doc.text('Aceptación de Términos y Condiciones:', M, y); y+=14; doc.setFont('helvetica','normal');
+      doc.text(`Acepto los Términos y Condiciones del consentimiento: ${d.acceptedTerms === 'Yes' ? 'Sí' : 'No'}`, M, y);
+      y+=18;
+
+      doc.setFont('helvetica','bold'); doc.text('Aceptaciones generales:', M, y); y+=14; doc.setFont('helvetica','normal');
+      const bullets = [
+        'Preguntas respondidas a satisfacción.',
+        'Condiciones/medicación informadas.',
+        'No embarazo/lactancia.',
+        'No bajo influencia de alcohol/drogas.',
+        'Sin afecciones cutáneas que interfieran.',
+        'Riesgo de alergias aceptado.',
+        'Aftercare: riesgo de infección; retoques por negligencia a costo del cliente.',
+        'Variación de color/resultado.',
+        'Permanente; sin garantías.',
+        'Sin discapacidad que afecte bienestar.',
+        'Mayor de 18; datos veraces.',
+        'Sin reembolsos.'
+      ];
+      bullets.forEach(b=>{ doc.circle(M+3, y-3, 2, 'F'); doc.text(b, M+12, y); y+=14;});
+
+      y+=6; doc.text(`Alergias: ${d.allergies||''}`, M, y); y+=14;
+      doc.text(`Salud/Medicaciones: ${d.medical||''}`, M, y); y+=18;
+
+      if(d.signature){
+        doc.text(`Firmado por: ${d.printedName||''}`, M, y); y+=14;
+        doc.text(`Fecha de firma: ${d.signedAt||''}`, M, y); y+=8;
+        doc.addImage(d.signature, 'PNG', M, y, 240, 90); y+=98;
+      }
+      doc.text(`Generado: ${d.timestamp} • Versión: ${d.version}`, M, y);
+
+      // Anexo
+      doc.addPage(); y = M;
+      doc.setFont('helvetica','bold'); doc.setFontSize(14);
+      doc.text('Annex / Anexo: Términos y Condiciones del Consentimiento', M, y); y+=16;
+      doc.setFont('helvetica','normal'); doc.setFontSize(10);
+      d.terms.forEach(t=>{ 
+        const lines = doc.splitTextToSize(`• ${t}`, 515);
+        doc.text(lines, M, y); y += lines.length*12 + 4;
+      });
+
+      return doc.output('blob');
+    }
+
+    async function downloadAll(d){
+      const base = baseName(d);
+      const pdf = await makePDF(d);
+      saveBlob(`consent_${base}.pdf`, pdf, 'application/pdf');
+      const json = new Blob([JSON.stringify(d,null,2)], {type:'application/json'});
+      saveBlob(`consent_${base}.json`, json, 'application/json');
+    }
+
+    // Google Drive (opcional)
+    const DRIVE_FOLDER = '';   // ID de carpeta raíz si usas Drive
+    let accessToken = '';      // Token OAuth con alcance drive.file
+    async function uploadToDrive(d){
+      if(!DRIVE_FOLDER || !accessToken) return { ok:false, reason:'Drive no configurado' };
+      const base = baseName(d);
+      const pdfBlob = await makePDF(d);
+      const month = (d.date||new Date().toISOString().slice(0,10)).slice(0,7);
+      const artistFolderName = `${d.artist||'Artist'}`.trim();
+
+      async function ensureFolder(name, parent){
+        const q = `name='${name.replace(/'/g,"\\'")}' and mimeType='application/vnd.google-apps.folder' and '${parent}' in parents and trashed=false`;
+        let res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name)`,{ headers:{Authorization:`Bearer ${accessToken}`} });
+        let js = await res.json();
+        if(js.files && js.files[0]) return js.files[0].id;
+        res = await fetch('https://www.googleapis.com/drive/v3/files',{ method:'POST', headers:{Authorization:`Bearer ${accessToken}`, 'Content-Type':'application/json'}, body:JSON.stringify({name, mimeType:'application/vnd.google-apps.folder', parents:[parent]})});
+        js = await res.json(); return js.id;
+      }
+      const artistFolder = await ensureFolder(artistFolderName, DRIVE_FOLDER);
+      const monthFolder = await ensureFolder(month, artistFolder);
+
+      async function uploadFile(name, blob){
+        const metadata = { name, parents:[monthFolder] };
+        const form = new FormData();
+        form.append('metadata', new Blob([JSON.stringify(metadata)], {type:'application/json'}));
+        form.append('file', blob);
+        const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name', { method:'POST', headers:{Authorization:`Bearer ${accessToken}`}, body: form });
+        return res.ok;
+      }
+      const ok1 = await uploadFile(`consent_${base}.pdf`, pdfBlob);
+      const jsonBlob = new Blob([JSON.stringify(d,null,2)], {type:'application/json'});
+      const ok2 = await uploadFile(`consent_${base}.json`, jsonBlob);
+      return { ok: ok1 && ok2 };
+    }
+
+    // Acciones
+    const form = document.getElementById('form');
+    document.getElementById('pdfOnly').onclick = async ()=>{
+      if(!form.reportValidity()){ alert('Completa los campos obligatorios.'); return; }
+      if(!document.getElementById('ack-terms').checked){ alert('Debes aceptar los Términos y Condiciones.'); return; }
+      const d = collect(form);
+      const pdf = await makePDF(d);
+      saveBlob(`consent_${baseName(d)}.pdf`, pdf, 'application/pdf');
+    };
+    document.getElementById('resetForm').onclick = ()=>{
+      form.reset(); sig.clear();
+      const dt = new Date(); const tz = new Date(dt.getTime()-dt.getTimezoneOffset()*60000);
+      document.querySelector('input[name="signedAt"]').value = tz.toISOString().slice(0,16);
+      document.querySelector('input[name="date"]').value = tz.toISOString().slice(0,10);
+    };
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      if(!form.reportValidity()){ alert('Completa los campos obligatorios.'); return; }
+      if(!document.getElementById('ack-terms').checked){ alert('Debes aceptar los Términos y Condiciones.'); return; }
+      if(sig.isEmpty()){ alert('Falta la firma del cliente.'); return; }
+
+      const d = collect(form);
+      await downloadAll(d);
+      const up = await uploadToDrive(d);
+      if(up.ok) alert('Guardado: PDF + JSON • Subido a Google Drive');
+      else alert('Guardado: PDF + JSON');
+
+      form.reset(); sig.clear();
+      const dt = new Date(); const tz = new Date(dt.getTime()-dt.getTimezoneOffset()*60000);
+      document.querySelector('input[name="signedAt"]').value = tz.toISOString().slice(0,16);
+      document.querySelector('input[name="date"]').value = tz.toISOString().slice(0,10);
+    });
+
+    // Defaults
+    (function init(){
+      const dt = new Date(); const tz = new Date(dt.getTime()-dt.getTimezoneOffset()*60000);
+      document.querySelector('input[name="date"]').value = tz.toISOString().slice(0,10);
+      document.querySelector('input[name="signedAt"]').value = tz.toISOString().slice(0,16);
+    })();
+  </script>
+</body>
+</html>
